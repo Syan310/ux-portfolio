@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeginnerHike — A UX Case Study by Shaoyu Yan</title>
+  <meta name="description" content="A UX case study on BeginnerHike — a planning platform that helps first-time hikers choose trails and build trail-specific gear checklists." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="#top" class="brand">Shaoyu&nbsp;Yan</a>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#research">Research</a>
+      <a href="#design">Design</a>
+      <a href="#final">Final</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">UX Case Study · CS5340 · Spring 2026</p>
+      <h1 class="display">BeginnerHike</h1>
+      <p class="lede">
+        A trail-planning companion that helps first-time hikers choose the right route and pack the right gear &mdash; without the anxiety of fragmented forums, generic checklists, and misleading &ldquo;easy&rdquo; tags.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>UX Researcher &amp; Designer</dd></div>
+        <div><dt>Team</dt><dd>Shaoyu Yan, Zane Wang, Yonghao Lin</dd></div>
+        <div><dt>Timeline</dt><dd>12 weeks</dd></div>
+        <div><dt>Deliverable</dt><dd>Responsive web prototype (Figma)</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-image">
+      <img src="assets/images/hifi-quiz.png" alt="BeginnerHike Level Quiz — final high-fidelity screen" />
+    </figure>
+  </section>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section id="overview" class="section">
+    <div class="container grid-2">
+      <div>
+        <p class="section-label">01 &nbsp;/&nbsp; Overview</p>
+        <h2>A beginner walks into a trailhead&hellip;</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          Planning a first outdoor trip is more fragmented than it looks. Beginners stitch together a route from a TikTok reel, weather from one app, a gear list from a Reddit thread, and a vague sense that it&rsquo;ll probably be fine.
+        </p>
+        <p>
+          Our team spent the semester studying that experience and designing a single place where a new hiker can answer three questions with confidence: <em>where should I go, what do I bring, and am I actually ready?</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="container pillars">
+      <div class="pillar">
+        <p class="pillar-label">The Problem</p>
+        <p>Beginners rely on misleading &ldquo;easy&rdquo; tags on social media, generic packing lists, and unfamiliar gear &mdash; without understanding <em>why</em> each item matters.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-label">The Audience</p>
+        <p>College students and young adults in their first year of outdoor activity &mdash; digitally dependent, time-poor, and often spontaneous.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-label">The Solution</p>
+        <p>A web app that pairs a short level quiz with trail and gear recommendations, centralizes the trip plan, and teaches the &ldquo;why&rdquo; behind every item.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH ===== -->
+  <section id="research" class="section alt">
+    <div class="container grid-2">
+      <div>
+        <p class="section-label">02 &nbsp;/&nbsp; Research</p>
+        <h2>Six beginners, one pattern.</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          We ran semi-structured interviews with six first-time outdoor participants &mdash; hikers, a car camper, a backpacker, and a cross-country skier &mdash; in coffee shops, over Zoom, and in one case over Discord. I personally led four of the six sessions.
+        </p>
+        <p>
+          We iterated the protocol mid-study: splitting double-barreled questions, introducing scenario prompts (&ldquo;what would you do if the weather changed?&rdquo;), and explicitly asking about friction in the planning phase &mdash; changes that surfaced the uncertainty participants otherwise tried to hide.
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="quote-grid">
+        <blockquote>
+          <p>&ldquo;I wore a cotton hoodie. I didn&rsquo;t know it would be a problem if it got wet.&rdquo;</p>
+          <cite>P4 · first hike</cite>
+        </blockquote>
+        <blockquote>
+          <p>&ldquo;Generic online lists didn&rsquo;t fit my exact trip. I forgot a headlamp and extra water.&rdquo;</p>
+          <cite>P1 · first car-camping trip</cite>
+        </blockquote>
+        <blockquote>
+          <p>&ldquo;My backup plan for a dead battery was&hellip; another battery.&rdquo;</p>
+          <cite>P2 · first overnight backpacking</cite>
+        </blockquote>
+        <blockquote>
+          <p>&ldquo;I had to cross-reference three weather apps and two trail sites just to figure out what to expect.&rdquo;</p>
+          <cite>P3 · first cross-country ski trip</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="container grid-2 insights">
+      <div>
+        <h3>Four insights that shaped everything</h3>
+      </div>
+      <div class="section-body">
+        <ol class="insight-list">
+          <li><strong>Misleading labels.</strong> Social media tags (&ldquo;easy&rdquo;, &ldquo;beginner-friendly&rdquo;) create a false sense of security and drive decisions more than official guides.</li>
+          <li><strong>No understanding of &ldquo;why.&rdquo;</strong> Beginners pack what a friend told them to pack &mdash; without knowing what the item is for or when it matters.</li>
+          <li><strong>Fragmented planning.</strong> Weather, trail detail, and gear live in separate apps. The cognitive cost of stitching them together is where anxiety lives.</li>
+          <li><strong>No real backup.</strong> Everyone relied on a phone. Nobody carried a physical map or compass. Most hadn&rsquo;t thought about signal loss at all.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PERSONAS ===== -->
+  <section id="personas" class="section">
+    <div class="container">
+      <p class="section-label">03 &nbsp;/&nbsp; Personas</p>
+      <h2>Who we designed for.</h2>
+    </div>
+    <div class="container persona-grid">
+
+      <article class="persona">
+        <header>
+          <h3>Jim, 27</h3>
+          <p class="persona-meta">Software Engineer · Seattle, WA</p>
+        </header>
+        <p class="persona-quote">&ldquo;I have ten tabs open and I still don&rsquo;t know if this hike is right for me.&rdquo;</p>
+        <div class="persona-cols">
+          <div>
+            <h4>Goals</h4>
+            <ul>
+              <li>Move more and build a healthier lifestyle</li>
+              <li>Know what to bring on a first hike with a friend</li>
+              <li>Pick a realistic starting trail</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Pain points</h4>
+            <ul>
+              <li>Overwhelmed by scattered research</li>
+              <li>Sedentary &mdash; &ldquo;easy&rdquo; hikes aren&rsquo;t actually easy</li>
+              <li>Doesn&rsquo;t know what essentials to pack, or how heavy</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="persona">
+        <header>
+          <h3>Alex, 22</h3>
+          <p class="persona-meta">College Student · Seattle, WA</p>
+        </header>
+        <p class="persona-quote">&ldquo;It looked beautiful on Instagram. It did not feel beautiful on my feet.&rdquo;</p>
+        <div class="persona-cols">
+          <div>
+            <h4>Goals</h4>
+            <ul>
+              <li>Try the trails she sees friends posting about</li>
+              <li>A fun weekend without hours of planning</li>
+              <li>Plain-English gear advice &mdash; no jargon</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Pain points</h4>
+            <ul>
+              <li>Misled by &ldquo;easy&rdquo; tags and aesthetic posts</li>
+              <li>Relies entirely on her phone &mdash; no backup</li>
+              <li>Can&rsquo;t tell essential gear from aesthetic gear</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="container tasks">
+      <h3>Three tasks the product has to make easy.</h3>
+      <div class="task-grid">
+        <div class="task-card">
+          <p class="task-num">Task 1</p>
+          <h4>Find a trail that fits</h4>
+          <p>Filter venues by activity, see difficulty, terrain, and distance, and compare beginner-friendliness against real user experience &mdash; not subjective tags.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-num">Task 2</p>
+          <h4>Build a gear plan that actually matches the trail</h4>
+          <p>A tailored checklist driven by weather and activity, separating safety essentials from aesthetic nice-to-haves &mdash; with the reasoning spelled out for each item.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-num">Task 3</p>
+          <h4>Consolidate the plan, share it, take it offline</h4>
+          <p>One itinerary that bundles weather, trail detail, and packing list. Downloadable for when signal drops, shareable with an emergency contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DESIGN ITERATIONS ===== -->
+  <section id="design" class="section alt">
+    <div class="container">
+      <p class="section-label">04 &nbsp;/&nbsp; Design</p>
+      <h2>How the design evolved.</h2>
+      <p class="section-kicker">Three rounds of fidelity, three rounds of feedback. Each iteration cut something that tested poorly and doubled down on what didn&rsquo;t.</p>
+    </div>
+
+    <!-- Iteration 1: Sketches -->
+    <div class="container iteration">
+      <div class="iteration-head">
+        <p class="iteration-label">Iteration 01</p>
+        <h3>Sketches &mdash; mapping the task flow</h3>
+        <p>Each teammate independently sketched a flow for one of the three core tasks, then we converged on the layouts that made the information hierarchy easiest to scan. The sketch phase is where we first decided that the left-rail progress indicator would anchor the planning journey.</p>
+      </div>
+      <div class="image-grid">
+        <figure><img src="assets/images/sketch-6.png" alt="Hand-drawn sketches of the activity picker, venue gallery, and gear browser" /><figcaption>Task 1 flow: activity picker &rarr; venue list &rarr; detail view.</figcaption></figure>
+        <figure><img src="assets/images/sketch-4.png" alt="Sketches of the gear and packing flow with category filters" /><figcaption>Task 2 flow: gear browser with filters and checklist.</figcaption></figure>
+        <figure><img src="assets/images/sketch-7.png" alt="Sketches of the trip itinerary and trail comparison" /><figcaption>Task 3 flow: itinerary view and trail comparison.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- Iteration 2: Paper Prototype -->
+    <div class="container iteration">
+      <div class="iteration-head">
+        <p class="iteration-label">Iteration 02</p>
+        <h3>Paper prototype &mdash; testing the bones of the flow</h3>
+        <p>We assembled low-fidelity paper screens for all three tasks and walked five participants through them. Paper deliberately forced us to test the structure, not the styling &mdash; so we could find out which transitions were obvious and which needed scaffolding.</p>
+      </div>
+      <figure class="image-full">
+        <img src="assets/images/paper-1.png" alt="Full wall of paper prototype screens for all three tasks" />
+        <figcaption>The full paper prototype board &mdash; one screen per state across all three tasks.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Heuristic Evaluation Findings -->
+    <div class="container iteration">
+      <div class="iteration-head">
+        <p class="iteration-label">Heuristic Evaluation</p>
+        <h3>What testing revealed.</h3>
+        <p>Peer evaluators ran our paper prototype against Nielsen&rsquo;s heuristics. The pattern in the findings was clear: the product structure was sound, but the product&rsquo;s <em>language</em> and on-page guidance weren&rsquo;t yet doing their job.</p>
+      </div>
+      <div class="findings">
+        <div class="finding">
+          <p class="finding-heur">Match between system and real world</p>
+          <p class="finding-issue">&ldquo;Kit&rdquo; and &ldquo;venue&rdquo; wording felt redundant and jargon-y.</p>
+          <p class="finding-fix">Consolidated to <strong>trail</strong> and <strong>gear</strong> &mdash; words our users were already using.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-heur">Visibility of system status</p>
+          <p class="finding-issue">No instructions or page descriptions &mdash; users couldn&rsquo;t tell what step they were on.</p>
+          <p class="finding-fix">Added a persistent <strong>Step 01 / 05</strong> progress indicator and one-line page descriptions.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-heur">Recognition rather than recall</p>
+          <p class="finding-issue">No filters by safety, weather, or temperature on the gear browser.</p>
+          <p class="finding-fix">Added condition-aware filters that inherit from the selected trail.</p>
+        </div>
+      </div>
+      <div class="image-grid image-grid-2">
+        <figure><img src="assets/images/paper-iter-1.png" alt="Before and after paper iteration sheet explaining redesign reasons" /><figcaption>Annotated redesign sheet &mdash; one row per heuristic issue.</figcaption></figure>
+        <figure><img src="assets/images/paper-iter-2.png" alt="Paper iteration with item descriptions and new navigation bar" /><figcaption>Iterated screen: each item gets a one-line &ldquo;why it matters.&rdquo;</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL HI-FI ===== -->
+  <section id="final" class="section">
+    <div class="container">
+      <p class="section-label">05 &nbsp;/&nbsp; Final prototype</p>
+      <h2>BeginnerHike, end to end.</h2>
+      <p class="section-kicker">The final high-fidelity prototype in Figma. Four screens tell the story: diagnose your level, match to a trail, build your gear plan, save it all for later.</p>
+    </div>
+
+    <div class="hifi-block">
+      <figure class="hifi-screen">
+        <img src="assets/images/hifi-quiz.png" alt="Identify your level quiz screen" />
+      </figure>
+      <div class="hifi-copy container-narrow">
+        <p class="hifi-step">Step 01 &middot; Level Quiz</p>
+        <h3>Start by being honest about where you are.</h3>
+        <p>Four levels, plain descriptions, no judgment. The quiz replaces a self-assessment most beginners skip &mdash; and makes every downstream recommendation defensible.</p>
+      </div>
+    </div>
+
+    <div class="hifi-block reverse">
+      <figure class="hifi-screen">
+        <img src="assets/images/hifi-trails.png" alt="Trails that fit you — recommendation screen" />
+      </figure>
+      <div class="hifi-copy container-narrow">
+        <p class="hifi-step">Step 03 &middot; Trail Match</p>
+        <h3>Recommendations you can trust.</h3>
+        <p>Each trail card surfaces the numbers beginners actually need &mdash; distance, elevation, weather &mdash; and explains <em>why</em> the match was made, so users learn the mental model, not just follow the algorithm.</p>
+      </div>
+    </div>
+
+    <div class="hifi-block">
+      <figure class="hifi-screen">
+        <img src="assets/images/hifi-gear.png" alt="Your starter gear plan with recommended checklist" />
+      </figure>
+      <div class="hifi-copy container-narrow">
+        <p class="hifi-step">Step 05 &middot; Gear Plan</p>
+        <h3>The checklist knows about your trail.</h3>
+        <p>Every item carries a one-line reason (&ldquo;winds forecast for ridge summit&rdquo;, &ldquo;no water sources on loop&rdquo;). Critical items are tagged. Weight is estimated. Nothing lives in a generic list anymore.</p>
+      </div>
+    </div>
+
+    <div class="hifi-block reverse">
+      <figure class="hifi-screen">
+        <img src="assets/images/hifi-saved.png" alt="Saved plans dashboard" />
+      </figure>
+      <div class="hifi-copy container-narrow">
+        <p class="hifi-step">Dashboard &middot; Saved Plans</p>
+        <h3>One place for every trip you&rsquo;ve built.</h3>
+        <p>Trips and gear builds persist across sessions &mdash; so the second hike starts where the first one ended, and the learning compounds.</p>
+      </div>
+    </div>
+
+    <div class="container refine">
+      <h3>What we changed after the last round of feedback.</h3>
+      <div class="refine-grid">
+        <div class="refine-item">
+          <p class="refine-issue">Users missed the primary &ldquo;Find a trail&rdquo; CTA on the landing page.</p>
+          <p class="refine-fix">Moved the CTA above the fold and into the nav.</p>
+        </div>
+        <div class="refine-item">
+          <p class="refine-issue">No visual distinction between done, current, and future steps.</p>
+          <p class="refine-fix">Redesigned the left progress rail with three explicit states.</p>
+        </div>
+        <div class="refine-item">
+          <p class="refine-issue">Back navigation violated user-control heuristics &mdash; forward-only felt trapping.</p>
+          <p class="refine-fix">Made the progress rail clickable so users can jump to any prior step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REFLECTION ===== -->
+  <section id="reflection" class="section alt">
+    <div class="container grid-2">
+      <div>
+        <p class="section-label">06 &nbsp;/&nbsp; Reflection</p>
+        <h2>What I&rsquo;m taking with me.</h2>
+      </div>
+      <div class="section-body">
+        <p><strong>Interview scripts are prototypes too.</strong> Our first script was polite and useless &mdash; people told us what they thought we wanted to hear. Splitting double-barreled questions and adding scenario prompts was the single highest-leverage change we made all semester.</p>
+        <p><strong>Words are UI.</strong> The heuristic evaluation said our design had a navigation problem. It actually had a vocabulary problem &mdash; &ldquo;kit&rdquo; and &ldquo;venue&rdquo; were doing damage no layout change could undo.</p>
+        <p><strong>Teach the why.</strong> The product users kept describing wasn&rsquo;t a recommendation engine &mdash; it was a tutor. Every design decision got stronger once we accepted that and stopped hiding the reasoning.</p>
+        <p><strong>If I had more time:</strong> test the gear plan with a real hike, measure how much of the &ldquo;why&rdquo; copy actually gets read, and prototype the offline and emergency-contact flows end to end.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div>
+      <p class="footer-name">Shaoyu Yan</p>
+      <p class="footer-meta">CS5340 &middot; User Interface Design &middot; Northeastern University</p>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:yan.shaoy@northeastern.edu">yan.shaoy@northeastern.edu</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
